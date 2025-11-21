@@ -1,0 +1,75 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Обсуждения</h1>
+    <a href="{{ url_for('new_discussion') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Добавить обсуждение
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Тема</th>
+                <th>Статус</th>
+                <th>Создано</th>
+                <th>Обновлено</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for discussion in discussions %}
+            <tr>
+                <td>{{ discussion.id }}</td>
+                <td>
+                    <strong>{{ discussion.title }}</strong>
+                    <br>
+                    <small class="text-muted">{{ discussion.content[:100] }}...</small>
+                </td>
+                <td>
+                    {% if discussion.is_closed %}
+                    <span class="badge bg-secondary">Закрыто</span>
+                    {% else %}
+                    <span class="badge bg-success">Активно</span>
+                    {% endif %}
+                    {% if discussion.admin_post %}
+                    <span class="badge bg-info mt-1">Есть ответ</span>
+                    {% else %}
+                    <span class="badge bg-warning mt-1">Нет ответа</span>
+                    {% endif %}
+                </td>
+                <td>{{ discussion.created_at.strftime('%d.%m.%Y') }}</td>
+                <td>{{ discussion.updated_at.strftime('%d.%m.%Y') }}</td>
+                <td>
+                    <div class="btn-group btn-group-sm">
+                        <a href="{{ url_for('edit_discussion', discussion_id=discussion.id) }}"
+                           class="btn btn-outline-warning">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <form method="POST" action="{{ url_for('delete_discussion', discussion_id=discussion.id) }}"
+                              class="d-inline" onsubmit="return confirm('Удалить это обсуждение?')">
+                            <button type="submit" class="btn btn-outline-danger">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center py-4">
+                    <i class="fas fa-comments fa-2x text-muted mb-3"></i>
+                    <p>Обсуждения не созданы</p>
+                    <a href="{{ url_for('new_discussion') }}" class="btn btn-primary">
+                        Создать первое обсуждение
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

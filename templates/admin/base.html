@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Админка - Вологодский Улов{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: calc(100vh - 56px);
+            background-color: #343a40;
+        }
+        .sidebar .nav-link {
+            color: #fff;
+        }
+        .sidebar .nav-link:hover {
+            background-color: #495057;
+        }
+        .sidebar .nav-link.active {
+            background-color: #0d6efd;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('admin_dashboard') }}">
+                <i class="fas fa-cog"></i> Админка
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{{ url_for('index') }}">
+                    <i class="fas fa-home"></i> На сайт
+                </a>
+                <a class="nav-link" href="{{ url_for('logout') }}">
+                    <i class="fas fa-sign-out-alt"></i> Выйти
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Сайдбар -->
+            <div class="col-md-3 col-lg-2 sidebar p-0">
+                <div class="p-3">
+                    <nav class="nav flex-column">
+                        <a class="nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}"
+                           href="{{ url_for('admin_dashboard') }}">
+                            <i class="fas fa-tachometer-alt"></i> Дашборд
+                        </a>
+                        <a class="nav-link {% if request.endpoint in ['admin_locations', 'new_location', 'edit_location'] %}active{% endif %}"
+                           href="{{ url_for('admin_locations') }}">
+                            <i class="fas fa-map-marker-alt"></i> Рыбные места
+                        </a>
+                        <a class="nav-link {% if request.endpoint in ['admin_fish_species', 'new_fish_species'] %}active{% endif %}"
+                           href="{{ url_for('admin_fish_species') }}">
+                            <i class="fas fa-fish"></i> Виды рыб
+                        </a>
+                        <a class="nav-link {% if request.endpoint in ['admin_articles', 'new_article', 'edit_article'] %}active{% endif %}"
+                           href="{{ url_for('admin_articles') }}">
+                            <i class="fas fa-newspaper"></i> Статьи
+                        </a>
+                        <a class="nav-link {% if request.endpoint in ['admin_discussions', 'new_discussion', 'edit_discussion'] %}active{% endif %}"
+                           href="{{ url_for('admin_discussions') }}">
+                            <i class="fas fa-comments"></i> Обсуждения
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Основной контент -->
+            <main class="col-md-9 col-lg-10 px-4 py-3">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} alert-dismissible fade show">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

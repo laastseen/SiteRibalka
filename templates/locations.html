@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Рыбные места - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <!-- Фильтры -->
+            <div class="card sticky-top" style="top: 20px;">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-filter"></i> Фильтры</h5>
+                </div>
+                <div class="card-body">
+                    <form method="get" action="{{ url_for('locations') }}">
+                        <!-- Поиск -->
+                        <div class="mb-3">
+                            <label class="form-label">Поиск по названию</label>
+                            <input type="text" class="form-control" name="search" value="{{ search }}"
+                                   placeholder="Название места...">
+                        </div>
+
+                        <!-- Фильтр по рыбе -->
+                        <div class="mb-3">
+                            <label class="form-label">Вид рыбы</label>
+                            {% for fish in all_fish %}
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="fish"
+                                       value="{{ fish.id }}" id="fish{{ fish.id }}"
+                                       {% if fish.id|string in selected_fish %}checked{% endif %}>
+                                <label class="form-check-label" for="fish{{ fish.id }}">
+                                    {{ fish.name }}
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-search"></i> Применить
+                        </button>
+                        <a href="{{ url_for('locations') }}" class="btn btn-outline-secondary w-100 mt-2">
+                            <i class="fas fa-times"></i> Сбросить
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <!-- Результаты -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Рыбные места</h2>
+                <span class="badge bg-primary">{{ locations|length }} мест</span>
+            </div>
+
+            {% if locations %}
+            <div class="row">
+                {% for location in locations %}
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100 location-card">
+                        {% if location.cover_image %}
+                        <img src="{{ url_for('static', filename='uploads/' + location.cover_image) }}"
+                             class="card-img-top" alt="{{ location.title }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center"
+                             style="height: 200px;">
+                            <i class="fas fa-image fa-2x text-muted"></i>
+                        </div>
+                        {% endif %}
+
+                        <div class="card-body">
+                            <h5 class="card-title">{{ location.title }}</h5>
+                            <p class="card-text">{{ location.description[:150] }}...</p>
+
+                            <!-- Виды рыб в этом месте -->
+                            {% if location.location_fish %}
+                            <div class="mb-3">
+                                <small class="text-muted">Водится:</small>
+                                <div class="mt-1">
+                                    {% for lf in location.location_fish[:4] %}
+                                    <span class="badge bg-secondary me-1 mb-1">{{ lf.fish_species.name }}</span>
+                                    {% endfor %}
+                                    {% if location.location_fish|length > 4 %}
+                                    <span class="badge bg-light text-dark">+{{ location.location_fish|length - 4 }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="card-footer">
+                            <a href="{{ url_for('location_detail', location_id=location.id) }}"
+                               class="btn btn-primary btn-sm">
+                                <i class="fas fa-info-circle"></i> Подробнее
+                            </a>
+                            {% if location.is_featured %}
+                            <span class="badge bg-warning float-end">
+                                <i class="fas fa-star"></i> Популярное
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-water fa-3x text-muted mb-3"></i>
+                <h4>Места не найдены</h4>
+                <p class="text-muted">Попробуйте изменить параметры фильтрации</p>
+                <a href="{{ url_for('locations') }}" class="btn btn-primary">
+                    Сбросить фильтры
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

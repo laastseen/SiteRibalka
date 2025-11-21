@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Герой секция -->
+<section class="hero-section bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold">Вологодский Улов</h1>
+                <p class="lead">Откройте для себя лучшие рыбные места Вологодской области. Советы, снаряжение и обсуждения для настоящих рыбаков.</p>
+                <a href="{{ url_for('locations') }}" class="btn btn-light btn-lg mt-3">
+                    <i class="fas fa-map-marker-alt"></i> Найти место для рыбалки
+                </a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="{{ url_for('static', filename='images/hero.jpg') }}"
+                     alt="Рыбалка в Вологодской области"
+                     class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Карусель популярных мест -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Популярные рыбные места</h2>
+        {% if featured_locations %}
+        <div id="locationsCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                {% for location in featured_locations %}
+                <button type="button" data-bs-target="#locationsCarousel" data-bs-slide-to="{{ loop.index0 }}"
+                        {% if loop.first %}class="active"{% endif %}></button>
+                {% endfor %}
+            </div>
+            <div class="carousel-inner">
+                {% for location in featured_locations %}
+                <div class="carousel-item {% if loop.first %}active{% endif %}">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            {% if location.cover_image %}
+                            <img src="{{ url_for('static', filename='uploads/' + location.cover_image) }}"
+                                 class="d-block w-100 rounded" alt="{{ location.title }}">
+                            {% else %}
+                            <div class="bg-light d-flex align-items-center justify-content-center rounded" style="height: 300px;">
+                                <i class="fas fa-image fa-3x text-muted"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <h3>{{ location.title }}</h3>
+                            <p>{{ location.description[:200] }}...</p>
+                            <a href="{{ url_for('location_detail', location_id=location.id) }}" class="btn btn-primary">
+                                Подробнее
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#locationsCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#locationsCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+        {% else %}
+        <div class="text-center text-muted">
+            <p>Популярные места появятся здесь скоро...</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Плюсы и недостатки -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Рыбалка в Вологодской области</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card h-100 border-success">
+                    <div class="card-header bg-success text-white">
+                        <h4><i class="fas fa-thumbs-up"></i> Плюсы</h4>
+                    </div>
+                    <div class="card-body">
+                        {% for fact in facts %}
+                            {% if 'Плюсы' in fact.title %}
+                            <div class="pros-content">{{ fact.content|replace('\n', '<br>')|safe }}</div>
+                            {% endif %}
+                        {% else %}
+                            <p>Богатое разнообразие водоемов, чистая экология, живописная природа.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 border-warning">
+                    <div class="card-header bg-warning text-white">
+                        <h4><i class="fas fa-thumbs-down"></i> Недостатки</h4>
+                    </div>
+                    <div class="card-body">
+                        {% for fact in facts %}
+                            {% if 'Недостатки' in fact.title %}
+                            <div class="cons-content">{{ fact.content|replace('\n', '<br>')|safe }}</div>
+                            {% endif %}
+                        {% else %}
+                            <p>Сложные погодные условия, отдаленность некоторых мест, сезонные ограничения.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Интересные факты и советы -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <h3 class="mb-4">Интересные факты</h3>
+                <div class="row">
+                    {% set displayed_facts = [] %}
+                    {% for fact in facts %}
+                        {% if 'факт' not in fact.category and 'Плюсы' not in fact.title and 'Недостатки' not in fact.title %}
+                            {% if displayed_facts.append(fact) %}{% endif %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if displayed_facts %}
+                        {% for fact in displayed_facts %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ fact.title }}</h5>
+                                    <p class="card-text">{{ fact.content[:150] }}{% if fact.content|length > 150 %}...{% endif %}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <h5>Интересные факты о рыбалке в Вологодской области:</h5>
+                                <ul class="mb-0">
+                                    <li>В области насчитывается более 1700 озер и 1300 рек</li>
+                                    <li>Кубенское озеро - одно из самых рыбных мест региона</li>
+                                    <li>Здесь водится более 30 видов промысловых рыб</li>
+                                    <li>Вологодская область славится своей щукой и судаком</li>
+                                </ul>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <h3 class="mb-4">Полезные советы</h3>
+                <div class="list-group">
+                    {% for tip in tips %}
+                    <div class="list-group-item">
+                        <h6 class="mb-2">{{ tip.title }}</h6>
+                        <p class="mb-1 small">{{ tip.content[:100] }}{% if tip.content|length > 100 %}...{% endif %}</p>
+                    </div>
+                    {% else %}
+                    <div class="list-group-item">
+                        <h6 class="mb-2">Советы по рыбалке</h6>
+                        <p class="mb-1 small">Изучите правила рыболовства, проверяйте прогноз погоды, берите репелленты от насекомых.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h6 class="mb-2">Выбор снаряжения</h6>
+                        <p class="mb-1 small">Имейте запасные снасти, подходящую одежду и средства безопасности.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h6 class="mb-2">Подготовка к рыбалке</h6>
+                        <p class="mb-1 small">Заранее изучите место ловли, подготовьте приманки и наживки.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="mt-3">
+                    <a href="{{ url_for('gear') }}" class="btn btn-outline-primary w-100">
+                        <i class="fas fa-toolbox"></i> Все советы и снаряжение
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Быстрый поиск мест -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h3>Найдите идеальное место для рыбалки</h3>
+        <p class="lead">Используйте наш каталог для поиска по видам рыбы и условиям ловли</p>
+        <a href="{{ url_for('locations') }}" class="btn btn-light btn-lg">
+            <i class="fas fa-search"></i> Поиск мест
+        </a>
+    </div>
+</section>
+{% endblock %}

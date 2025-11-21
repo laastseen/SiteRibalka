@@ -1,0 +1,365 @@
+/* Стили для Вологодского Улова */
+
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+}
+
+/* Герой секция */
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    border-radius: 0 0 2rem 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Карточки мест */
+.location-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.location-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* Карусель */
+.carousel-item {
+    padding: 2rem 0;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+}
+
+/* Бейджи */
+.badge {
+    font-weight: 500;
+}
+
+/* Навигация */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    transition: color 0.3s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: var(--warning-color) !important;
+}
+
+/* Футер */
+footer {
+    margin-top: auto;
+}
+
+/* Карточки преимуществ */
+.card {
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+/* Списки */
+.list-group-item {
+    border: 1px solid rgba(0,0,0,0.125);
+    transition: background-color 0.3s ease;
+}
+
+.list-group-item:hover {
+    background-color: var(--light-color);
+}
+
+/* Таблицы */
+.table th {
+    border-top: none;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+/* Кнопки */
+.btn {
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+}
+
+/* Формы */
+.form-control, .form-select {
+    border-radius: 0.5rem;
+    border: 2px solid #e9ecef;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Алерты */
+.alert {
+    border: none;
+    border-radius: 0.75rem;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    border-left-color: var(--success-color);
+}
+
+.alert-warning {
+    border-left-color: var(--warning-color);
+}
+
+.alert-info {
+    border-left-color: var(--info-color);
+}
+
+.alert-danger {
+    border-left-color: var(--danger-color);
+}
+
+/* Хлебные крошки */
+.breadcrumb {
+    background-color: transparent;
+    padding: 0.75rem 0;
+}
+
+.breadcrumb-item a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.breadcrumb-item.active {
+    color: var(--secondary-color);
+}
+
+/* Модальные окна */
+.modal-content {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    border-bottom: 2px solid var(--light-color);
+    border-radius: 1rem 1rem 0 0 !important;
+}
+
+.modal-footer {
+    border-top: 2px solid var(--light-color);
+    border-radius: 0 0 1rem 1rem !important;
+}
+
+/* Аккордеон */
+.accordion-button:not(.collapsed) {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: var(--primary-color);
+}
+
+/* Иконки */
+.fas, .fab {
+    margin-right: 0.5rem;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .hero-section {
+        border-radius: 0 0 1rem 1rem;
+        margin-bottom: 2rem;
+        padding: 2rem 0 !important;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .carousel-item .row {
+        flex-direction: column;
+    }
+
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .btn-group .btn {
+        margin-bottom: 0.25rem;
+        border-radius: 0.375rem !important;
+    }
+}
+
+/* Стили для контента статей */
+.article-content {
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+.article-content br {
+    margin-bottom: 0.5rem;
+    display: block;
+    content: "";
+}
+
+/* Стили для преимуществ и недостатков */
+.pros-content br, .cons-content br {
+    margin-bottom: 0.5rem;
+    display: block;
+    content: "";
+}
+
+/* Стики sidebar в админке */
+.sticky-top {
+    position: -webkit-sticky;
+    position: sticky;
+}
+
+/* Кастомные стили для карточек статистики */
+.card-stats {
+    border: none;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.card-stats .card-body {
+    padding: 1.5rem;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Стили для изображений */
+.img-thumbnail {
+    border-radius: 0.75rem;
+    border: 2px solid #e9ecef;
+}
+
+/* Стили для бейджей в таблицах */
+.table .badge {
+    font-size: 0.75em;
+}
+
+/* Улучшенные стили для форм в админке */
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.form-switch .form-check-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Стили для загрузки файлов */
+.form-control[type="file"] {
+    padding: 0.5rem;
+}
+
+.form-control[type="file"]::file-selector-button {
+    padding: 0.375rem 0.75rem;
+    margin: -0.5rem -0.75rem;
+    margin-inline-end: 0.75rem;
+    color: var(--dark-color);
+    background-color: var(--light-color);
+    border: 0;
+    border-radius: 0.375rem;
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out;
+}
+
+.form-control[type="file"]::file-selector-button:hover {
+    background-color: #dde0e3;
+}
+
+/* Стили для герой-секции */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section .min-vh-50 {
+    min-height: 50vh;
+}
+
+.hero-section img {
+    transition: transform 0.3s ease;
+}
+
+.hero-section img:hover {
+    transform: scale(1.02);
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+        padding: 3rem 1rem !important;
+    }
+
+    .hero-section img {
+        margin-top: 2rem;
+        max-height: 300px;
+        object-fit: cover;
+    }
+}
+
+/* Анимация появления */
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+

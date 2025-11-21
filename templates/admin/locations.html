@@ -1,0 +1,92 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Рыбные места</h1>
+    <a href="{{ url_for('new_location') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Добавить место
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Обложка</th>
+                <th>Название</th>
+                <th>Популярное</th>
+                <th>Рыб</th>
+                <th>Дата создания</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for location in locations %}
+            <tr>
+                <td>{{ location.id }}</td>
+                <td>
+                    {% if location.cover_image %}
+                    <img src="{{ url_for('static', filename='uploads/' + location.cover_image) }}"
+                         alt="{{ location.title }}" style="width: 50px; height: 50px; object-fit: cover;" class="rounded">
+                    {% else %}
+                    <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                         style="width: 50px; height: 50px;">
+                        <i class="fas fa-image text-muted"></i>
+                    </div>
+                    {% endif %}
+                </td>
+                <td>
+                    <strong>{{ location.title }}</strong>
+                    <br>
+                    <small class="text-muted">{{ location.description[:100] }}...</small>
+                </td>
+                <td>
+                    {% if location.is_featured %}
+                    <span class="badge bg-success">Да</span>
+                    {% else %}
+                    <span class="badge bg-secondary">Нет</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <span class="badge bg-primary">{{ location.location_fish|length }}</span>
+                </td>
+                <td>{{ location.created_at.strftime('%d.%m.%Y') }}</td>
+                <td>
+                    <div class="btn-group btn-group-sm">
+                        <a href="{{ url_for('location_detail', location_id=location.id) }}"
+                           class="btn btn-outline-primary" target="_blank">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{{ url_for('edit_location', location_id=location.id) }}"
+                           class="btn btn-outline-warning">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{{ url_for('admin_location_fish', location_id=location.id) }}"
+                           class="btn btn-outline-info">
+                            <i class="fas fa-fish"></i>
+                        </a>
+                        <form method="POST" action="{{ url_for('delete_location', location_id=location.id) }}"
+                              class="d-inline" onsubmit="return confirm('Удалить это место?')">
+                            <button type="submit" class="btn btn-outline-danger">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="text-center py-4">
+                    <i class="fas fa-map-marker-alt fa-2x text-muted mb-3"></i>
+                    <p>Рыбные места не добавлены</p>
+                    <a href="{{ url_for('new_location') }}" class="btn btn-primary">
+                        Добавить первое место
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
